@@ -1,0 +1,54 @@
+{
+  "games": [
+    {
+      "id": 1,
+      "name": "Catan",
+      "players": "3-4",
+      "duration": "60-90min",
+      "complexity": "Medium",
+      "category": "Estrategia",
+      "description": "Construye caminos y aldeas recolectando recursos. Intercambia con otros jugadores para obtener lo que necesitas."
+    },
+    {
+      "id": 2,
+      "name": "Ticket to Ride",
+      "players": "2-5", 
+      "duration": "45min",
+      "complexity": "Low",
+      "category": "Familiar",
+      "description": "Conecta ciudades construyendo rutas de tren. Completa tus tickets para ganar puntos."
+    },
+    {
+      "id": 3,
+      "name": "Carcassonne",
+      "players": "2-5",
+      "duration": "35min", 
+      "complexity": "Low",
+      "category": "Colocación",
+      "description": "Construye paisajes medievales con losetas. Coloca seguidores para controlar ciudades, caminos y campos."
+    },
+    {
+      "id": 4,
+      "name": "7 Wonders",
+      "players": "3-7",
+      "duration": "30min",
+      "complexity": "Medium",
+      "category": "Cartas",
+      "description": "Desarrolla tu civilización construyendo maravillas. Gestiona recursos y estrategias en cada era."
+    }
+  ],
+  "rules": [
+    {
+      "id": 1,
+      "gameId": 1,
+      "summary": "Recolecta recursos para construir caminos y aldeas",
+      "fullRules": "## Reglas de Catan\n\n### Setup\n- Coloca el tablero con hexágonos aleatorios\n- Cada jugador coloca 2 aldeas y 2 caminos\n\n### Turno\n1. Tirar dados para producción de recursos\n2. Intercambiar recursos con otros jugadores\n3. Construir caminos, aldeas o ciudades\n\n### Victoria\nEl primer jugador en alcanzar 10 puntos gana."
+    },
+    {
+      "id": 2, 
+      "gameId": 2,
+      "summary": "Conecta ciudades con rutas de tren",
+      "fullRules": "## Reglas de Ticket to Ride\n\n### Objetivo\nCompletar rutas entre ciudades conectando cartas de tren del mismo color.\n\n### Turno\n- Robar cartas de tren o de destino\n- Construir rutas pagando cartas del color requerido\n\n### Puntos\nLas rutas más largas dan más puntos. Cartas de destino completadas suman puntos extra."
+    }
+  ]
+}

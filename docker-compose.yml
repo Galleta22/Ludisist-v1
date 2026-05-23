@@ -1,0 +1,64 @@
+version: '3.8'
+
+services:
+  # Database Service
+  db:
+    image: postgres:15
+    container_name: ludisist_db
+    environment:
+      POSTGRES_USER: ludisist_user
+      POSTGRES_PASSWORD: dev123
+      POSTGRES_DB: ludisist
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    networks:
+      - ludisist_network
+    healthcheck:
+      test: [ "CMD-SHELL", "pg_isready -U ludisist_user -d ludisist" ]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  # Backend Service
+  backend:
+    build: ./backend
+    container_name: ludisist_backend
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      - DATABASE_URL=postgresql+psycopg2://ludisist_user:dev123@db:5432/ludisist
+      - SECRET_KEY=supersecretkey
+      # Add other env vars if needed
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend:/app # Hot reload during development
+    networks:
+      - ludisist_network
+
+  # Frontend Service
+  frontend:
+    build: ./frontend
+    container_name: ludisist_frontend
+    depends_on:
+      - backend
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules
+    environment:
+      - REACT_APP_API_URL=http://localhost:8000 # Accessed from browser, so localhost is correct
+    networks:
+      - ludisist_network
+
+volumes:
+  postgres_data:
+
+
+networks:
+  ludisist_network:
+    driver: bridge

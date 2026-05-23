@@ -1,0 +1,48 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+*.egg
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Virtual environment
+venv/
+
+# Node
+node_modules/
+frontend/build/
+.pnp
+.pnp.js
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Temp scripts (one-time use)
+backend/translate_*.py
+backend/retry_*.py
+backend/fix_*.py
+backend/check_*.py
+backend/test_*.py
+backend/restore_*.py
+backend/quick_check.py

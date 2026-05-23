@@ -1,0 +1,170 @@
+.game-detail-modal {
+  max_width: 1200px !important;
+  width: 95%;
+  height: 85vh;
+  /* Fixed height for consistency */
+  padding: 0 !important;
+  overflow: hidden;
+  background: var(--bg-card);
+  color: white;
+  border-radius: 12px;
+  /* Smoother corners */
+}
+
+.detail-layout {
+  display: flex;
+  flex-direction: row;
+  height: 100%;
+}
+
+.detail-image-container {
+  flex: 2;
+  /* Give image 2/3 of space */
+  background: #000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+  background-size: cover;
+  background-position: center;
+}
+
+.detail-image-blur-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  backdrop-filter: blur(20px);
+  background: rgba(0, 0, 0, 0.4);
+  z-index: 1;
+}
+
+.detail-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  position: relative;
+  z-index: 2;
+  box-shadow: 0 0 30px rgba(0, 0, 0, 0.6);
+  /* Enhanced shadow */
+}
+
+.detail-info {
+  flex: 1;
+  /* Text gets 1/3 of space */
+  padding: 2.5rem;
+  /* More breathing room */
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  overflow-y: auto;
+  background-color: #1e1e2f;
+}
+
+.detail-info h2 {
+  font-size: 3rem;
+  /* Larger title */
+  margin: 0;
+  background: linear-gradient(45deg, #a78bfa, #f472b6);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  line-height: 1.2;
+}
+
+.badges {
+  display: flex;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+}
+
+.badge-complexity,
+.badge-time,
+.badge-players {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 0.6rem 1.2rem;
+  border-radius: 20px;
+  font-size: 1rem;
+  display: flex;
+  align-items: center;
+  font-weight: 500;
+}
+
+.detail-description h3 {
+  color: #a78bfa;
+  margin-bottom: 1rem;
+  font-size: 1.4rem;
+}
+
+.detail-description p {
+  line-height: 1.8;
+  /* improved readability */
+  color: #d1d5db;
+  font-size: 1.15rem;
+  white-space: pre-wrap;
+  text-align: justify;
+  /* justify text */
+}
+
+.detail-actions {
+  margin-top: auto;
+  display: flex;
+  gap: 1rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  flex-wrap: wrap;
+  /* Allow buttons to wrap if needed */
+}
+
+.detail-actions button {
+  flex: 1;
+  /* Distribute visible buttons */
+  white-space: nowrap;
+  min-width: 120px;
+}
+
+.game-detail-modal .close-btn {
+  position: absolute;
+  top: 1.5rem;
+  right: 1.5rem;
+  background: rgba(0, 0, 0, 0.6);
+  border-radius: 50%;
+  width: 45px;
+  height: 45px;
+  color: white;
+  border: none;
+  font-size: 1.8rem;
+  cursor: pointer;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+
+.game-detail-modal .close-btn:hover {
+  background: white;
+  color: black;
+  transform: scale(1.1);
+}
+
+@media (max-width: 1024px) {
+  .game-detail-modal {
+    width: 98%;
+    height: 90vh;
+  }
+
+  .detail-layout {
+    flex-direction: column;
+  }
+
+  .detail-image-container {
+    flex: none;
+    height: 350px;
+  }
+
+  .detail-info {
+    padding: 1.5rem;
+  }
+}

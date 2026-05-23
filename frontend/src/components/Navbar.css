@@ -1,0 +1,157 @@
+.navbar-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0;
+  height: 44px;
+  /* Fixed navbar height */
+}
+
+.logo {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--text-main);
+  text-decoration: none;
+  letter-spacing: -0.03em;
+}
+
+.logo-dot {
+  color: var(--primary);
+}
+
+.nav-links {
+  display: flex;
+  gap: 1.5rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-link {
+  color: var(--text-muted);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s;
+  font-size: 0.95rem;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  color: var(--primary);
+}
+
+.btn-sm {
+  padding: 0.4rem 0.9rem;
+  font-size: 0.85rem;
+}
+
+/* User Menu Styles */
+.user-menu-container {
+  position: relative;
+  /* Critical for absolute positioning context */
+  display: flex;
+  align-items: center;
+  height: 100%;
+}
+
+.user-menu-btn {
+  background: rgba(30, 41, 59, 0.5);
+  /* Semi-transparent slaty blue */
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  color: #f1f5f9;
+  padding: 0.2rem 0.8rem;
+  border-radius: 50px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: all 0.2s ease;
+  font-family: 'Inter', sans-serif;
+  height: 34px;
+  /* Fixed height for consistency */
+  font-size: 0.9rem;
+}
+
+.user-menu-btn:hover {
+  background: rgba(51, 65, 85, 0.8);
+  border-color: rgba(96, 165, 250, 0.4);
+}
+
+.user-avatar-small {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+}
+
+/* Floating Dropdown Card */
+.dropdown-menu {
+  position: absolute;
+  top: calc(100% + 10px);
+  /* 10px below the button */
+  right: 0;
+  width: 220px;
+  background: #1e293b;
+  /* Dark Slate Background */
+  border-radius: 12px;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.05);
+  overflow: hidden;
+  z-index: 9999;
+  /* Ensure it floats above everything */
+  padding: 0.5rem 0;
+  animation: slideDown 0.15s ease-out;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Dropdown Items */
+.dropdown-item {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  padding: 0.8rem 1.2rem;
+  color: #e2e8f0 !important;
+  /* Force light text color */
+  text-decoration: none !important;
+  /* Remove link underline */
+  background: transparent;
+  border: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.15s;
+  text-align: left;
+  font-family: inherit;
+}
+
+.dropdown-item:hover {
+  background: #334155;
+  /* Lighter slate on hover */
+  color: #ffffff !important;
+}
+
+.dropdown-item span {
+  display: inline-block;
+  width: 24px;
+  text-align: center;
+  margin-right: 8px;
+  font-size: 1.1rem;
+}
+
+.dropdown-divider {
+  height: 1px;
+  background: #334155;
+  margin: 0.4rem 0;
+}
+
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
