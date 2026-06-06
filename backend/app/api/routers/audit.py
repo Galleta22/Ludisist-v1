@@ -373,10 +373,12 @@ def export_audit_logs_pdf(
                 pdf.set_font("Arial", "", 9)
 
         # Output to stream
-        pdf_content = pdf.output(dest='S').encode('latin-1', 'replace')
+        pdf_bytes = pdf.output(dest='S')
+        if isinstance(pdf_bytes, bytearray):
+            pdf_bytes = bytes(pdf_bytes)
         
         return StreamingResponse(
-            io.BytesIO(pdf_content),
+            io.BytesIO(pdf_bytes),
             media_type="application/pdf",
             headers={"Content-Disposition": f"attachment; filename=reporte_ludisist_{datetime.now().strftime('%Y%m%d')}.pdf"}
         )

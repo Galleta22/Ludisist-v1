@@ -7,7 +7,8 @@ import "./BannerInicio.css";
 // OR simpler: inline style background or direct import if strict.
 // Let's use a specialized CSS class that will load the image.
 
-export default function BannerInicio() {
+export default function BannerInicio({ user }) {
+  const loggedIn = !!user;
   return (
     <div className="landing-page">
       <div className="hero-section" style={{ backgroundImage: "url(/assets/hero_board_games_banner_1765570274220.png)" }}>
@@ -24,9 +25,11 @@ export default function BannerInicio() {
             <Link to="/juegos" className="btn btn-primary btn-lg glow-effect">
               Explorar Catálogo
             </Link>
-            <Link to="/login" className="btn btn-outline btn-lg">
-              Unirse Ahora
-            </Link>
+            {!loggedIn && (
+              <Link to="/login" className="btn btn-outline btn-lg">
+                Unirse Ahora
+              </Link>
+            )}
           </div>
         </div>
       </div>
