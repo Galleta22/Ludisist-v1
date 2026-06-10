@@ -30,8 +30,8 @@ class OllamaProvider(AIProvider):
                 "prompt": prompt,
                 "stream": False,
                 "options": {
-                    "temperature": kwargs.get("temperature", 0.7),
-                    "num_predict": kwargs.get("max_tokens", 1024),
+                    "temperature": kwargs.get("temperature", 0.3),
+                    "num_predict": kwargs.get("max_tokens", 2048),
                 }
             }
             if system_prompt:
